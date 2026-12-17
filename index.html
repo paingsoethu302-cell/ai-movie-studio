@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Movie Studio V3</title>
+<style>
+:root{color-scheme:dark;--bg:#080d15;--panel:#121c2a;--line:#2a3b52;--orange:#ff922e;--muted:#aab7c8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f4f7fb;font-family:system-ui,"Noto Sans Myanmar",sans-serif}
+header{padding:20px 16px;background:linear-gradient(120deg,#202c40,#101722);border-bottom:1px solid var(--line)}
+h1{font-size:21px;margin:0}header p,.muted{color:var(--muted);font-size:12px;line-height:1.65}
+main{max-width:780px;margin:auto;padding:14px;display:grid;gap:13px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px}
+h2{font-size:16px;margin:0 0 10px}label{display:block;font-size:12px;color:#c9d4e2;margin:10px 0 5px}
+textarea,input,select{width:100%;border:1px solid #34475f;background:#0a111c;color:#fff;border-radius:10px;padding:11px;font:inherit}
+textarea{min-height:95px;resize:vertical}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{border:0;border-radius:10px;padding:12px 14px;font-weight:800;background:var(--orange);color:#211307;width:100%;margin-top:10px}
+button.alt{background:#293a51;color:white}.tag{display:inline-block;padding:4px 8px;border-radius:20px;background:#302417;color:#ffc28d;font-size:11px}
+.scene{border:1px solid var(--line);border-radius:12px;padding:11px;margin-top:9px;background:#0b1420}
+.scene strong{color:#ffbd7a}.scene textarea{min-height:65px;margin-top:5px}
+#status{font-size:12px;color:#a6e5b8;min-height:18px;margin-top:8px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:460px){.grid,.actions{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header><h1>🎬 AI MOVIE STUDIO <span class="tag">V3</span></h1><p>Prompt မှ Project Plan အထိ — ဖုန်း Browser အတွက်</p></header>
+<main>
+<section class="card">
+<h2>၁။ Story Prompt</h2>
+<label>သင်ဖန်တီးချင်တဲ့ ဇာတ်လမ်း</label>
+<textarea id="prompt" placeholder="ဥပမာ - နှစ်ပေါင်း ၂၀၀ ကြာ အိပ်ပျော်နေတဲ့ အာကာသယာဉ်မှူးတစ်ယောက် နိုးလာတဲ့အခါ..."></textarea>
+<div class="grid">
+<div><label>ကြာချိန်</label><select id="duration"><option value="1">၁ မိနစ်</option><option value="2" selected>၂ မိနစ်</option><option value="3">၃ မိနစ်</option></select></div>
+<div><label>ပုံစံ</label><select id="style"><option>Cinematic Realistic</option><option>Horror</option><option>Fantasy</option><option>Sci-Fi</option><option>Drama</option></select></div>
+<div><label>မျက်နှာပြင်</label><select id="ratio"><option>9:16 TikTok</option><option>16:9 YouTube</option></select></div>
+<div><label>အသံ</label><select id="voice"><option>မြန်မာ အမျိုးသား</option><option>မြန်မာ အမျိုးသမီး</option></select></div>
+</div>
+<button id="make">Scene Plan တည်ဆောက်မယ်</button><div id="status"></div>
+<p class="muted">လက်ရှိလုပ်ဆောင်ချက်မှာ Scene အစီအစဉ်ကို template ဖြင့် တည်ဆောက်ပေးသည်။ AI Model API မချိတ်ရသေးပါ။</p>
+</section>
+<section class="card">
+<h2>၂။ Script & Scenes</h2>
+<label>ဇာတ်ကြောင်း</label><textarea id="script" placeholder="ဇာတ်ကြောင်းကို ဒီနေရာမှာ ပြင်ဆင်ပါ..."></textarea>
+<div id="scenes"><p class="muted">အရင်ဆုံး Prompt ထည့်ပြီး Scene Plan တည်ဆောက်ပါ။</p></div>
+<div class="actions"><button class="alt" id="add">Scene ထပ်ထည့်</button><button id="save">Project JSON သိမ်းမယ်</button></div>
+</section>
+<section class="card">
+<h2>၃။ AI ချိတ်ဆက်မှု အခြေအနေ</h2>
+<span class="tag">BACKEND NOT CONNECTED</span>
+<p class="muted">API Key ကို HTML ဖိုင်ထဲ မထည့်ပါနှင့်။ နောက်တစ်ဆင့်မှာ Secure Backend တစ်ခုတည်ဆောက်ပြီး API Key ကို Server Environment ထဲမှာသာ သိမ်းရမည်။ Text AI, Burmese TTS, Video generation နဲ့ MP4 rendering ကို သီးခြားချိတ်ဆက်မည်။ အခမဲ့ဝန်ဆောင်မှုများတွင် quota/ကန့်သတ်ချက် ရှိနိုင်သည်။</p>
+</section>
+</main>
+<script>
+const el=id=>document.getElementById(id);let n=0;
+function addScene(v="",a=""){n++;let d=document.createElement("div");d.className="scene";d.innerHTML=`<strong>Scene ${n}</strong><label>Visual prompt</label><textarea class="v"></textarea><label>မြန်မာ narration</label><textarea class="a"></textarea>`;d.querySelector(".v").value=v;d.querySelector(".a").value=a;el("scenes").append(d)}
+el("make").onclick=()=>{let p=el("prompt").value.trim();if(!p){el("status").textContent="Prompt ထည့်ပေးပါ။";return}
+el("scenes").innerHTML="";n=0;let total=Number(el("duration").value)*4;
+let beats=["မိတ်ဆက် — ဇာတ်ကောင်နှင့် နေရာကို ပြသပါ","ပြဿနာ — မမျှော်လင့်ထားသော အဖြစ်အပျက်","တိုးတက်မှု — အခက်အခဲများ ပိုမိုကြီးမားလာသည်","အလှည့်အပြောင်း — အရေးကြီးသော အချက် ပေါ်လာသည်","အထွတ်အထိပ် — အဓိက စိန်ခေါ်မှု","အဆုံးသတ် — ဇာတ်လမ်းကို ပိတ်သိမ်းပါ"];
+let parts=[];for(let i=0;i<total;i++){let b=beats[Math.min(5,Math.floor(i*6/total))];addScene(`${el("style").value} cinematic shot. ${p}. ${b}.`,`${b}။ ${p}`);parts.push(`${b}။ ${p}`)}
+el("script").value=parts.join("\n\n");el("status").textContent=`Scene ${total} ခု ဖန်တီးပြီးပါပြီ။`};
+el("add").onclick=()=>addScene();
+el("save").onclick=()=>{let data={prompt:el("prompt").value,duration_minutes:+el("duration").value,style:el("style").value,aspect_ratio:el("ratio").value,voice:el("voice").value,script:el("script").value,scenes:[...document.querySelectorAll(".scene")].map((x,i)=>({scene:i+1,visual_prompt:x.querySelector(".v").value,narration:x.querySelector(".a").value})),status:"plan_only_backend_not_connected"};let b=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="ai-movie-project.json";a.click();URL.revokeObjectURL(a.href);el("status").textContent="Project သိမ်းပြီးပါပြီ။"};
+</script></body></html>
